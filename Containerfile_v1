@@ -1,0 +1,7 @@
+FROM quay.io/fedora/fedora-bootc:43
+
+RUN dnf install -y httpd && \
+    systemctl enable httpd
+
+# Simple working page
+RUN echo "Apache is running - Version 1" > /var/www/html/index.html

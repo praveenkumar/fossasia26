@@ -1,0 +1,9 @@
+FROM quay.io/fedora/fedora-bootc:43
+
+RUN dnf install -y httpd && \
+    systemctl enable httpd
+
+RUN echo "Apache is running - Version 2" > /var/www/html/index.html
+
+# Break Apache configuration intentionally
+RUN echo "InvalidDirective On" >> /etc/httpd/conf/httpd.conf
